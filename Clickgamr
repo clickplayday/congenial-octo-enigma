@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Clicker</title>
+    <style>
+        /* This is the CSS (the style) */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            color: #333;
+            text-align: center;
+        }
+        #game-area {
+            background: #ffffff;
+            padding: 2rem 4rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        #score-display {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 1rem 0;
+            color: #007bff;
+        }
+        #click-button {
+            font-size: 1.5rem;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.2s;
+        }
+        #click-button:active {
+            transform: scale(0.95);
+            background-color: #0056b3;
+        }
+        #reset-button {
+            margin-top: 1rem;
+            background: none;
+            border: 1px solid #dc3545;
+            color: #dc3545;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="game-area">
+        <h1>Simple Clicker!</h1>
+        <p>Your Score:</p>
+        <div id="score-display">0</div>
+        <button id="click-button">Click Me! 🖱️</button>
+        <br>
+        <button id="reset-button">Reset Score</button>
+    </div>
+
+    <script>
+        // This is the JavaScript (the game logic)
+
+        // Find the important elements on the page
+        const scoreDisplay = document.getElementById('score-display');
+        const clickButton = document.getElementById('click-button');
+        const resetButton = document.getElementById('reset-button');
+
+        // Try to load the saved score. If it doesn't exist, start at 0.
+        // parseInt() turns the text "score" from storage into a real number.
+        let score = parseInt(localStorage.getItem('myClickerScore')) || 0;
+
+        // Update the text on the page to show the current score
+        function updateScoreDisplay() {
+            scoreDisplay.textContent = score;
+        }
+
+        // --- Event Listeners ---
+
+        // Run this function when the click button is pressed
+        clickButton.addEventListener('click', () => {
+            score++; // Add 1 to the score
+            updateScoreDisplay(); // Update the page
+            saveScore(); // Save the new score
+        });
+
+        // Run this function when the reset button is pressed
+        resetButton.addEventListener('click', () => {
+            score = 0; // Set score back to 0
+            updateScoreDisplay(); // Update the page
+            saveScore(); // Save the new score (0)
+        });
+
+        // --- Utility Functions ---
+
+        // Save the current score to the browser's local storage
+        function saveScore() {
+            localStorage.setItem('myClickerScore', score);
+        }
+
+        // --- Initial Setup ---
+        
+        // Show the saved score right when the page loads
+        updateScoreDisplay();
+
+    </script>
+</body>
+</html>
